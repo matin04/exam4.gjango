@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<!-- Create Course Button -->
+<a href="{% url 'create_course' %}" class="btn btn-success mb-3">Create New Course</a>
+
+<!-- Courses List -->
+<h4>All Courses</h4>
+<ul class="list-group mb-3">
+    {% for course in courses %}
+    <li class="list-group-item">
+        <strong>{{ course.title }}</strong> (Category: {{ course.category.name }})
+        <br>
+        Teachers:
+        {% for teacher in course.teachers.all %}
+            {{ teacher.username }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            None
+        {% endfor %}
+    </li>
+    {% endfor %}
+</ul>
+
+<!-- Students List -->
+<h4>Students</h4>
+<ul class="list-group mb-3">
+    {% for student in students %}
+    <li class="list-group-item">{{ student.username }} ({{ student.email }})</li>
+    {% endfor %}
+</ul>
+
+<!-- Teachers List -->
+<h4>Teachers</h4>
+<ul class="list-group">
+    {% for teacher in teachers %}
+    <li class="list-group-item">{{ teacher.username }} ({{ teacher.email }})</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

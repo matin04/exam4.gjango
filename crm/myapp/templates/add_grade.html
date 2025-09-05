@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Add Grade{% endblock %}
+{% block content %}
+<h2>Add Grade for {{ enrollment.student.username }} in {{ enrollment.course.title }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="grade" class="form-label">Grade</label>
+        <input type="number" name="grade" id="grade" class="form-control" min="0" max="100">
+    </div>
+    <button type="submit" class="btn btn-success">Save Grade</button>
+</form>
+{% endblock %}

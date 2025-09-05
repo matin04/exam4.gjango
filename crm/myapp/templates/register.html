@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>Register</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.username.label_tag }}<br>
+            {{ form.username }}<br><br>
+
+            {{ form.email.label_tag }}<br>
+            {{ form.email }}<br><br>
+
+            {{ form.password1.label_tag }}<br>
+            {{ form.password1 }}<br><br>
+
+            {{ form.password2.label_tag }}<br>
+            {{ form.password2 }}<br><br>
+
+            <label for="id_role">Role</label><br>
+            <select name="role" id="id_role" class="form-control">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+            </select><br><br>
+
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<h2>Welcome, {{ request.user.username }}!</h2>
+
+{% for course, enrollments in course_enrollments.items %}
+    <div class="card mb-3">
+        <div class="card-header">
+            <h4>{{ course.title }}</h4>
+        </div>
+        <div class="card-body">
+            <p>{{ course.description }}</p>
+            <h5>Students Enrolled:</h5>
+            {% if enrollments %}
+            <ul class="list-group">
+                {% for enrollment in enrollments %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ enrollment.student.username }}
+                    <a href="{% url 'add_grade' enrollment.id %}" class="btn btn-sm btn-primary">Add Grade</a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No students enrolled yet.</p>
+            {% endif %}
+        </div>
+        <a href="{% url 'teacher_course_detail' course.id %}" class="btn btn-sm btn-info">View Course</a>
+
+    </div>
+{% endfor %}
+{% endblock %}

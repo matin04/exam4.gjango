@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h2>Student Dashboard</h2>
+
+<h4>Your Enrollments</h4>
+<ul class="list-group mb-4">
+    {% for enrollment in enrollments %}
+        <li class="list-group-item">{{ enrollment.course.title }} (Enrolled at: {{ enrollment.enrolled_at }})</li>
+    {% endfor %}
+</ul>
+
+<h4>Your Grades</h4>
+<ul class="list-group">
+    {% for grade in grades %}
+        <li class="list-group-item">{{ grade.enrollment.course.title }}: {{ grade.grade }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

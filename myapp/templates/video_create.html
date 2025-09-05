@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Добавить видео{% endblock %}
+{% block content %}
+<div class="video-create-container p-4">
+    <h2 class="text-center mb-4">Добавить видео</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success w-100">Добавить</button>
+    </form>
+
+    <div class="text-center mt-3">
+        <a href="{% url 'video_list' %}" class="btn btn-secondary btn-back">Вернуться к списку видео</a>
+    </div>
+</div>
+
+<style>
+.video-create-container {
+    background: rgba(0,0,0,0.85);
+    border-radius: 25px;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.15);
+}
+
+h2 {
+    color: #00f5a0;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #11998e, #38ef7d);
+    border: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-success:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #38ef7d;
+}
+
+.btn-back {
+    background: linear-gradient(45deg, #6c757d, #343a40);
+    border: none;
+    color: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-back:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #6c757d;
+}
+</style>
+{% endblock %}
+

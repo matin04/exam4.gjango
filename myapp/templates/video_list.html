@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Видео{% endblock %}
+{% block content %}
+<h2>Список видео</h2>
+<p>Всего видео в системе: {{ total_videos }}</p>
+
+<div class="row">
+    {% for video in videos %}
+        <div class="col-md-4 mb-3">
+            <div class="card video-card">
+                {% if video.thumbnail %}
+                    <img src="{{ video.thumbnail.url }}" class="card-img-top" alt="{{ video.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 style="color: white;" class="card-title">{{ video.title }}</h5>
+                    <p style="color: white;" class="card-text">{{ video.description|truncatewords:20 }}</p>
+                    <a href="{% url 'video_detail' video.pk %}" class="btn btn-primary btn-sm">Смотреть</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Видео пока нет.</p>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+<nav aria-label="Page navigation">
+  <ul class="pagination">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a></li>
+    {% endif %}
+    {% for num in paginator.page_range %}
+      <li class="page-item {% if page_obj.number == num %}active{% endif %}"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+    {% endfor %}
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперед</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+
+{% if user.is_authenticated %}
+<p><a href="{% url 'video_add' %}" class="btn btn-success mt-3">Добавить видео</a></p>
+{% endif %}
+
+
+<style>
+.video-card {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,255,255,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.video-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 35px rgba(0,255,255,0.6);
+}
+.btn-watch {
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    color: white;
+    font-weight: bold;
+    border: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-watch:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #dd2476;
+}
+.btn-add-video {
+    background: linear-gradient(45deg, #1f4037, #99f2c8);
+    color: white;
+    font-weight: bold;
+    padding: 10px 25px;
+    border-radius: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-add-video:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #99f2c8;
+}
+
+.video-card img {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.video-card video {
+    width: 100%;
+    height: 300px; 
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.card-body {
+    min-height: 180px; 
+}
+
+</style>
+{% endblock %}
+

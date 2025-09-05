@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Профиль {{ user_obj.username }}{% endblock %}
+{% block content %}
+<h2>Профиль {{ user_obj.username }}</h2>
+
+{% if user_obj.profile.avatar %}
+    <img src="{{ user_obj.profile.avatar.url }}" alt="Аватар" width="150" class="mb-3 rounded-circle">
+{% endif %}
+
+<p>{{ user_obj.profile.bio|default:"Биография отсутствует" }}</p>
+<p>Всего видео пользователя: {{ videos.count }}</p>
+
+<h3 class="mt-4">Видео пользователя</h3>
+<div class="row">
+    {% for video in videos %}
+        <div class="col-md-4 mb-3">
+            <div class="card video-card">
+                {% if video.thumbnail %}
+                    <img src="{{ video.thumbnail.url }}" class="card-img-top" alt="{{ video.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ video.title }}</h5>
+                    <p class="card-text">{{ video.description|truncatewords:15 }}</p>
+                    <p>Лайков: {{ video.total_likes }}</p>
+                    <a href="{% url 'video_detail' video.pk %}" class="btn btn-primary btn-sm">Смотреть</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Видео отсутствуют</p>
+    {% endfor %}
+</div>
+{% endblock %}
+

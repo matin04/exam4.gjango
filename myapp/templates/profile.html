@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="profile-container p-4">
+    <h2>Профиль {{ user.username }}</h2>
+
+    {% if user.profile.avatar %}
+        <img style="height: 150px; width: 150px; object-fit: cover;" src="{{ user.profile.avatar.url }}" alt="Image" class="mb-3 rounded-circle profile-avatar">
+    {% else %}
+        <p>Аватар отсутствует</p>
+    {% endif %}
+
+    <p>{{ user.profile.bio|default:"Биография отсутствует" }}</p>
+    <p>Всего видео: {{ user.video_set.count }}</p>
+
+    <div class="mb-3">
+        <a href="{% url 'edit_profile' %}" class="btn btn-warning me-2">Редактировать профиль</a>
+        <a href="{% url 'video_add' %}" class="btn btn-success">Добавить видео</a>
+    </div>
+
+    <h3 class="mt-4">Мои видео</h3>
+    <div class="row">
+        {% for video in user.video_set.all %}
+            <div class="col-md-4 mb-3">
+                <div class="card video-card">
+                    {% if video.thumbnail %}
+                        <img style="width: 100%; height: 300px; object-fit: cover; border-radius: 14px;" src="{{ video.thumbnail.url }}" class="card-img-top" alt="{{ video.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ video.title }}</h5>
+                        <p class="card-text">{{ video.description|truncatewords:15 }}</p>
+                        <p style="color: #f7971e;">Лайков: {{ video.total_likes }}</p>
+                        <a href="{% url 'video_detail' video.pk %}" class="btn btn-primary btn-sm">Смотреть</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>Вы ещё не добавили ни одного видео.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.profile-container {
+    background: rgba(0,0,0,0.7);
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.2);
+    padding: 30px;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+h2 {
+    color: #00f5a0;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    border: 4px solid #ff416c;
+    box-shadow: 0 0 20px #ff416c;
+}
+
+.btn-warning {
+    background: linear-gradient(45deg, #f7971e, #ffd200);
+    border: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-warning:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ffd200;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #11998e, #38ef7d);
+    border: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-success:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #38ef7d;
+}
+
+.video-card {
+    background: rgba(10,10,10,0.85);
+    border: 2px solid #00f5a0;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #00f5a0;
+}
+
+.card-title {
+    color: #ff416c;
+}
+.card-text {
+    color: #fff;
+}
+</style>
+{% endblock %}
+
